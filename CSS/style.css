@@ -1,0 +1,47 @@
+
+    /* Basic Page Styling */
+    body {
+      background-color: #FAF6F0; /* Warm Cream Background */
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #1E2423;
+    }
+
+    /* Top Header Bar */
+    .header {
+      background-color: #1B3B36; /* Deep Forest Green */
+      color: #FAF6F0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 26px;
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: bold;
+      color: #1E2423;
+      display: block;
+      margin-bottom: 15px;
+    }
+
+    .order-button {
+      display: block;
+      width: 100%;
+      background-color: #E05A2B; /* Terracotta Orange */
+      color: #FFFFFF;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 0;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .order-button:hover {
+      background-color: #C4491E; /* Darker Orange on Hover */
+    }
