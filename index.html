@@ -5,6 +5,8 @@
     <title>RGUKT Canteen</title>
     <link rel="stylesheet" href="CSS/style.css">
     <link rel="stylesheet" href="CSS/product.css">
+    <link rel="stylesheet" href="CSS/jsdemo.css">
+    <script src="JS/script.js" defer></script>
 </head>
 
 <body>
@@ -13,102 +15,296 @@
         <h1>RGUKT Canteen</h1>
     </div>
 
-    <!-- Single Product Card Div -->
-    <section id="fried-rices">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="#home">Home</a>
+        <a href="#variables">Variables &amp; Scope</a>
+        <a href="#functions">Functions</a>
+        <a href="#events">Events</a>
+        <a href="#event-triggers">Event Triggers</a>
+        <a href="#popup-boxes">Popup Boxes</a>
+        <a href="#food-cart">Food Menu &amp; Cart</a>
+    </nav>
+
+    <!-- 1. Home -->
+    <section id="home" class="js-section">
         <h2 style="text-align: center;">
-            Fried Rices & Noodles
+            1. Home
         </h2>
-        <div class="Products">
-            <div class="product-card">
-                <img src="Assets/chicken_fried_rice.jpeg" alt="Chicken Fried Rice">
-
-                <div class="card-content">
-                    <span class="tag">Chef's Special</span>
-                    <h2>Chicken Fried Rice</h2>
-                    <p>220gms rice + 40gms Chicken</p>
-
-                    <span class="price">₹60</span>
-                    <a href="#order" class="order-button">Add to cart</a>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="Assets/eggrice.jpeg" alt="Egg Rice">
-
-                <div class="card-content">
-                    <h2>Egg Rice</h2>
-                    <p>220gms</p>
-
-                    <span class="price">₹50</span>
-                    <a class="order-button">Add to cart</a>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="Assets/veg_friedrice.jpeg" alt="VegFriedRice">
-
-                <div class="card-content">
-                    <h2>Veg Fried Rice</h2>
-                    <p>220gms</p>
-
-                    <span class="price">₹40</span>
-                    <a class="order-button">Add to cart</a>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="Assets/veg_noodles.jpeg" alt="VegNoodles">
-
-                <div class="card-content">
-                    <h2>Veg Noodles</h2>
-                    <p>220gms</p>
-
-                    <span class="price">₹40</span>
-                    <a class="order-button">Add to cart</a>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="Assets/chicken_noodles.jpeg" alt="Chicken Noodles">
-
-                <div class="card-content">
-                    <h2>Chicken Noodles</h2>
-                    <p>220gms + 40gms chicken</p>
-
-                    <span class="price">₹60</span>
-                    <a class="order-button">Add to cart</a>
-                </div>
-            </div>
+        <p class="section-desc">
+            Welcome to RGUKT Canteen. This single-page website connects an external JavaScript file using the <b>defer</b> attribute and demonstrates core JavaScript concepts with interactive examples, followed by the Food Menu &amp; Shopping Cart at the bottom.
+        </p>
+        <pre class="code-example">&lt;script src="JS/script.js" defer&gt;&lt;/script&gt;</pre>
+        <div class="button-group">
+            <button type="button" class="demo-button" onclick="showHomeInfo()">Show Page Info</button>
+            <a href="#food-cart" class="demo-button" style="text-decoration: none;">Go to Food Menu</a>
+            <button type="button" class="demo-button clear-button" onclick="clearOutput('home-output')">Clear</button>
+        </div>
+        <div id="home-output" class="output-box">Click "Show Page Info" to check the connected external JavaScript.</div>
     </section>
-    <section id="biryanis">
+
+    <!-- 2. JavaScript Variables & Scope -->
+    <section id="variables" class="js-section">
         <h2 style="text-align: center;">
-            Biryanis
+            2. JavaScript Variables &amp; Scope
         </h2>
-        <div class="Products">
-            <div class="product-card">
-                <img src="Assets/dumbiryani.jpeg" alt="Dum Biryani">
-                <div class="card-content">
-                    <h2>Chicken Dum Biryani</h2>
-                    <p>350gms + 1 Leg Piece + 30gms Chicken</p>
-                    <span class="price">₹40</span>
-                    <a class="order-button">Add to cart</a>
+        <p class="section-desc">
+            Variables store values using <b>var</b> (function scope), <b>let</b> (block scope), and <b>const</b> (block scope, cannot be reassigned). Scope controls where a variable can be accessed.
+        </p>
+        <pre class="code-example">var canteenName = "RGUKT Canteen"; // Global scope
+if (true) {
+    let blockLet = "Only inside if-block";
+    var leakedVar = "Escapes if-block";
+}</pre>
+        <div class="button-group">
+            <button type="button" class="demo-button" onclick="showVariables()">Show var, let, const</button>
+            <button type="button" class="demo-button" onclick="showScopeDemo()">Test Scope</button>
+            <button type="button" class="demo-button clear-button" onclick="clearOutput('var-output')">Clear</button>
+        </div>
+        <div id="var-output" class="output-box">Click a button to see variables, data types, and scope.</div>
+    </section>
+
+    <!-- 3. JavaScript Functions -->
+    <section id="functions" class="js-section">
+        <h2 style="text-align: center;">
+            3. JavaScript Functions
+        </h2>
+        <p class="section-desc">
+            Functions are reusable blocks of code that accept parameters and return values. Try coupon code <b>RGUKT10</b> for 10% off.
+        </p>
+        <pre class="code-example">function calculateTotal(price, qty) {
+    return price * qty;
+}</pre>
+        <div class="controls">
+            <label for="fn-item">Item:</label>
+            <select id="fn-item">
+                <option value="60">Chicken Fried Rice</option>
+                <option value="50">Egg Rice</option>
+                <option value="40">Veg Fried Rice</option>
+                <option value="40">Veg Noodles</option>
+                <option value="60">Chicken Noodles</option>
+                <option value="40">Chicken Dum Biryani</option>
+                <option value="200">Rambo Chicken Biryani</option>
+                <option value="210">SP Chicken Biryani</option>
+                <option value="20">Egg Puff</option>
+            </select>
+            <label for="fn-qty">Qty:</label>
+            <input type="number" id="fn-qty" value="2" min="1" max="20" style="width: 65px;">
+            <label for="fn-coupon">Coupon:</label>
+            <input type="text" id="fn-coupon" placeholder="RGUKT10" style="width: 100px;">
+        </div>
+        <div class="button-group">
+            <button type="button" class="demo-button" onclick="runBillFunction()">Calculate Bill</button>
+            <button type="button" class="demo-button" onclick="runCouponFunction()">Apply Coupon</button>
+            <button type="button" class="demo-button" onclick="runOrderSummary()">Order Summary</button>
+            <button type="button" class="demo-button clear-button" onclick="clearOutput('fn-output')">Clear</button>
+        </div>
+        <div id="fn-output" class="output-box">Click a button to call JavaScript functions.</div>
+    </section>
+
+    <!-- 4. JavaScript Events -->
+    <section id="events" class="js-section">
+        <h2 style="text-align: center;">
+            4. JavaScript Events
+        </h2>
+        <p class="section-desc">
+            Events are actions performed by the user or browser, such as clicking a button, hovering over a box, typing in an input, or changing a dropdown selection.
+        </p>
+        <pre class="code-example">&lt;input oninput="handleNoteInput(this)" onkeydown="handleKeyDown(event)"&gt;
+&lt;select onchange="handleDishChange(this)"&gt;...&lt;/select&gt;</pre>
+        <div class="hover-box" onmouseover="handleHoverIn()" onmouseout="handleHoverOut()">
+            Hover over me to see today's offer (mouseover / mouseout)
+        </div>
+        <div class="controls">
+            <label for="event-note">Order Note:</label>
+            <input type="text" id="event-note" placeholder="Type extra spicy..." oninput="handleNoteInput(this)" onkeydown="handleKeyDown(event)" style="width: 160px;">
+            <label for="event-dish">Dish:</label>
+            <select id="event-dish" onchange="handleDishChange(this)">
+                <option value="60">Chicken Fried Rice</option>
+                <option value="50">Egg Rice</option>
+                <option value="40">Veg Fried Rice</option>
+                <option value="200">Rambo Chicken Biryani</option>
+                <option value="20">Egg Puff</option>
+            </select>
+        </div>
+        <div class="button-group">
+            <button type="button" class="demo-button" onclick="handleEventClick()">Click Event Counter</button>
+            <button type="button" class="demo-button clear-button" onclick="clearOutput('event-output')">Clear</button>
+        </div>
+        <div id="event-output" class="output-box">Interact with the box, input, dropdown, or button to see events.</div>
+    </section>
+
+    <!-- 5. JavaScript Event Triggers -->
+    <section id="event-triggers" class="js-section">
+        <h2 style="text-align: center;">
+            5. JavaScript Event Triggers
+        </h2>
+        <p class="section-desc">
+            Events can be triggered through inline HTML attributes (<b>onclick</b>, <b>ondblclick</b>), attached with <b>addEventListener()</b> in external JS, or fired programmatically using <b>element.click()</b>.
+        </p>
+        <pre class="code-example">document.getElementById("listener-btn").addEventListener("click", function () {
+    // Runs when clicked or triggered via listenerBtn.click()
+});</pre>
+        <div class="button-group">
+            <button type="button" class="demo-button" onclick="inlineTrigger()">Inline Trigger (onclick)</button>
+            <button type="button" class="demo-button" id="listener-btn">addEventListener Trigger</button>
+            <button type="button" class="demo-button" onclick="triggerProgrammatically()">Programmatic Trigger</button>
+            <button type="button" class="demo-button" ondblclick="handleDoubleClick()">Double-Click Me</button>
+            <button type="button" class="demo-button clear-button" onclick="clearOutput('trigger-output')">Clear</button>
+        </div>
+        <div id="trigger-output" class="output-box">Click or double-click any button to test different event triggers.</div>
+    </section>
+
+    <!-- 6. JavaScript Popup Boxes -->
+    <section id="popup-boxes" class="js-section">
+        <h2 style="text-align: center;">
+            6. JavaScript Popup Boxes
+        </h2>
+        <p class="section-desc">
+            JavaScript provides three built-in popup boxes: <b>alert()</b> to show a message, <b>confirm()</b> to get OK/Cancel confirmation, and <b>prompt()</b> to take user input.
+        </p>
+        <pre class="code-example">alert("Welcome to RGUKT Canteen!");
+confirm("Do you want to confirm your order?");
+prompt("Enter your name for the canteen token:");</pre>
+        <div class="button-group">
+            <button type="button" class="demo-button" onclick="showAlertBox()">Alert Box</button>
+            <button type="button" class="demo-button" onclick="showConfirmBox()">Confirm Box</button>
+            <button type="button" class="demo-button" onclick="showPromptBox()">Prompt Box</button>
+            <button type="button" class="demo-button clear-button" onclick="clearOutput('popup-output')">Clear</button>
+        </div>
+        <div id="popup-output" class="output-box">Click a button to open a JavaScript popup box.</div>
+    </section>
+
+    <!-- 7. Food Menu & Shopping Cart (Bottom) -->
+    <div id="food-cart">
+        <h2 id="food-cart-heading">7. Food Menu &amp; Shopping Cart</h2>
+
+        <!-- Single Product Card Div -->
+        <section id="fried-rices">
+            <h2 style="text-align: center;">
+                Fried Rices & Noodles
+            </h2>
+            <div class="Products">
+                <div class="product-card">
+                    <img src="Assets/chicken_fried_rice.jpeg" alt="Chicken Fried Rice">
+
+                    <div class="card-content">
+                        <span class="tag">Chef's Special</span>
+                        <h2>Chicken Fried Rice</h2>
+                        <p>220gms rice + 40gms Chicken</p>
+
+                        <span class="price">₹60</span>
+                        <a href="#cart-box" class="order-button" onclick="addToCart('Chicken Fried Rice', 60); return false;">Add to cart</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="Assets/eggrice.jpeg" alt="Egg Rice">
+
+                    <div class="card-content">
+                        <h2>Egg Rice</h2>
+                        <p>220gms</p>
+
+                        <span class="price">₹50</span>
+                        <a href="#cart-box" class="order-button" onclick="addToCart('Egg Rice', 50); return false;">Add to cart</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="Assets/veg_friedrice.jpeg" alt="VegFriedRice">
+
+                    <div class="card-content">
+                        <h2>Veg Fried Rice</h2>
+                        <p>220gms</p>
+
+                        <span class="price">₹40</span>
+                        <a href="#cart-box" class="order-button" onclick="addToCart('Veg Fried Rice', 40); return false;">Add to cart</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="Assets/veg_noodles.jpeg" alt="VegNoodles">
+
+                    <div class="card-content">
+                        <h2>Veg Noodles</h2>
+                        <p>220gms</p>
+
+                        <span class="price">₹40</span>
+                        <a href="#cart-box" class="order-button" onclick="addToCart('Veg Noodles', 40); return false;">Add to cart</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="Assets/chicken_noodles.jpeg" alt="Chicken Noodles">
+
+                    <div class="card-content">
+                        <h2>Chicken Noodles</h2>
+                        <p>220gms + 40gms chicken</p>
+
+                        <span class="price">₹60</span>
+                        <a href="#cart-box" class="order-button" onclick="addToCart('Chicken Noodles', 60); return false;">Add to cart</a>
+                    </div>
                 </div>
             </div>
-              <div class="product-card">
-            <img src="Assets/Rambo.jpeg" alt="Dum Biryani">
-            <div class="card-content">
-                <h2>Rambo Chicken Biryani</h2>
-                <span class="price">₹200</span>
-                <a class="order-button">Add to cart</a>
+        </section>
+
+        <section id="biryanis">
+            <h2 style="text-align: center;">
+                Biryanis
+            </h2>
+            <div class="Products">
+                <div class="product-card">
+                    <img src="Assets/dumbiryani.jpeg" alt="Dum Biryani">
+                    <div class="card-content">
+                        <h2>Chicken Dum Biryani</h2>
+                        <p>350gms + 1 Leg Piece + 30gms Chicken</p>
+                        <span class="price">₹40</span>
+                        <a href="#cart-box" class="order-button" onclick="addToCart('Chicken Dum Biryani', 40); return false;">Add to cart</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="Assets/Rambo.jpeg" alt="Rambo Chicken Biryani">
+                    <div class="card-content">
+                        <h2>Rambo Chicken Biryani</h2>
+                        <span class="price">₹200</span>
+                        <a href="#cart-box" class="order-button" onclick="addToCart('Rambo Chicken Biryani', 200); return false;">Add to cart</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="Assets/sp_biryani.jpeg" alt="SP Chicken Biryani">
+                    <div class="card-content">
+                        <h2>SP Chicken Biryani</h2>
+                        <span class="price">₹210</span>
+                        <a href="#cart-box" class="order-button" onclick="addToCart('SP Chicken Biryani', 210); return false;">Add to cart</a>
+                    </div>
+                </div>
             </div>
+        </section>
+
+        <!-- Snacks Section -->
+        <section id="snacks">
+            <h2 style="text-align: center;">
+                Snacks
+            </h2>
+            <div class="Products">
+                <div class="product-card">
+                    <img src="Assets/eggpuff.jpeg" alt="Egg Puff">
+                    <div class="card-content">
+                        <h2>Egg Puff</h2>
+                        <p>Freshly baked puff</p>
+                        <span class="price">₹20</span>
+                        <a href="#cart-box" class="order-button" onclick="addToCart('Egg Puff', 20); return false;">Add to cart</a>
+                    </div>
+                </div>
             </div>
-             <div class="product-card">
-            <img src="Assets/sp_biryani.jpeg" alt="SP Chicken Biryani">
-            <div class="card-content">
-                <h2>SP Chicken Biryani</h2>
-                <span class="price">₹210</span>
-                <a class="order-button">Add to cart</a>
-            </div>
+        </section>
+
+        <!-- Shopping Cart -->
+        <div id="cart-box" class="cart-box">
+            <h2>Shopping Cart</h2>
+            <div id="cart-output" class="output-box">Your cart is empty. Click "Add to cart" on any item above.</div>
+            <div class="button-group" style="margin-top: 12px; margin-bottom: 0;">
+                <button type="button" class="demo-button" onclick="placeOrder()">Place Order</button>
+                <button type="button" class="demo-button clear-button" onclick="clearCart()">Clear Cart</button>
             </div>
         </div>
-
-    </section>
+    </div>
 </body>
 
 </html>

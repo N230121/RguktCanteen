@@ -21,6 +21,38 @@
       font-size: 26px;
     }
 
+    /* Navigation Bar */
+    .navbar {
+      background-color: #142C28; /* Darker Forest Green */
+      padding: 10px;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .navbar a {
+      color: #FAF6F0;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 8px 14px;
+      border-radius: 6px;
+    }
+
+    .navbar a:hover {
+      background-color: #E05A2B; /* Terracotta Orange on Hover */
+      color: #FFFFFF;
+    }
+
+    #food-cart-heading {
+      text-align: center;
+      color: #1B3B36;
+      margin-top: 25px;
+      margin-bottom: 10px;
+    }
+
     .price {
       font-size: 22px;
       font-weight: bold;

@@ -19,7 +19,7 @@
       border-radius: 15px;
       overflow: hidden;
       display: inline-block;
-      box-shadow: 1px black solid;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
       margin: 10px;
     
     }
